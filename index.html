@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make Her Chase You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 40%, rgba(227, 28, 37, 0.18) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-icon {
+            width: 90px;
+            height: 90px;
+            border: 3px solid var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-icon .target {
+            font-size: 42px;
+            color: var(--red);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(48px, 11vw, 120px);
+            line-height: 0.88;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 520px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .scroll-cue .text {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gray-dark);
+        }
+
+        .scroll-cue .line {
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--red), transparent);
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 21px;
+            color: var(--off-white);
+            margin-bottom: 24px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 85px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 16px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Tactic Sections */
+        .tactic {
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+
+        .tactic-bg {
+            position: absolute;
+            top: 50px;
+            right: -10px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 320px;
+            line-height: 0.7;
+            color: var(--off-black);
+            opacity: 0.5;
+            z-index: 0;
+            user-select: none;
+        }
+
+        .tactic-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .tactic-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .tactic-num {
+            width: 58px;
+            height: 58px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .tactic-num span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--white);
+        }
+
+        .tactic-tag {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--gray);
+        }
+
+        .tactic h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            letter-spacing: 1px;
+            line-height: 0.96;
+            margin-bottom: 28px;
+        }
+
+        .tactic p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .tactic strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .tactic em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* How Box */
+        .how-box {
+            background: var(--off-black);
+            margin-top: 36px;
+            overflow: hidden;
+        }
+
+        .how-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            padding: 18px 26px;
+            background: var(--off-black-2);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .how-content {
+            padding: 20px 26px 26px;
+        }
+
+        .how-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .how-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .how-item .bullet {
+            width: 24px;
+            height: 24px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .how-item p {
+            font-size: 16px;
+            color: var(--off-white);
+            margin: 0;
+            padding-top: 2px;
+        }
+
+        /* Why Box */
+        .why-box {
+            background: rgba(227, 28, 37, 0.08);
+            border-left: 4px solid var(--red);
+            padding: 26px 28px;
+            margin-top: 24px;
+        }
+
+        .why-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 12px;
+        }
+
+        .why-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 85px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 620px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 90px 0;
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 38px;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .cta-content p {
+            font-size: 19px;
+            color: var(--off-white);
+            margin: 0;
+        }
+
+        .cta-content strong {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .tactic-bg {
+                font-size: 180px;
+                top: 80px;
+            }
+            
+            .bottom-block {
+                padding: 60px 28px;
+            }
+            
+            .cta-content h2 {
+                font-size: 28px;
+            }
+            
+            .cta-content p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-icon">
+            <span class="target">🎯</span>
+        </div>
+        <h1>MAKE HER<br><span class="accent">CHASE YOU</span></h1>
+        <p class="hero-sub">Stop being the one who pursues. These three tactics flip the dynamic so she's the one texting first, making plans, and afraid to lose you.</p>
+        <div class="scroll-cue">
+            <span class="text">DISCOVER</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>You've been the chaser your entire life. You initiate. You follow up. You plan. You pursue. And somehow, despite all your effort, she loses interest or takes you for granted. The harder you chase, the less she responds. The more available you are, the less she values you.</p>
+            <p>The dynamic is backwards. When you chase, you communicate lower value. When she chases, you communicate higher value. Women are wired to pursue what they fear losing—but first, you have to position yourself as something worth chasing. These three tactics reverse the entire dynamic. Stop being the one who works for her attention. Become the one she works to keep.</p>
+        </section>
+
+        <section class="tactic">
+            <div class="tactic-bg">01</div>
+            <div class="tactic-content">
+                <div class="tactic-header">
+                    <div class="tactic-num"><span>01</span></div>
+                    <span class="tactic-tag">TACTIC ONE</span>
+                </div>
+                <h2>GIVE LESS ATTENTION THAN SHE GIVES YOU</h2>
+                <p>The golden rule of making her chase: never invest more than she does. Most men over-pursue. They text more. They initiate more. They try harder. <strong>But the moment you give more attention than you receive, you signal desperation—and desperation kills attraction.</strong></p>
+                <p>Instead, match her investment exactly—or give slightly less. She texts you three sentences? You text back two. She reaches out once a day? You reach out every other day. <em>This imbalance triggers her fear of losing you, which activates her pursuit instinct.</em></p>
+                <p>When she realizes you're not chasing, she starts to. It's psychological inevitability.</p>
+                <div class="how-box">
+                    <h3>HOW TO APPLY THIS</h3>
+                    <div class="how-content">
+                        <div class="how-item">
+                            <div class="bullet">✓</div>
+                            <p>Match her text length and frequency—never exceed it</p>
+                        </div>
+                        <div class="how-item">
+                            <div class="bullet">✓</div>
+                            <p>Let her initiate conversations 40-50% of the time minimum</p>
+                        </div>
+                        <div class="how-item">
+                            <div class="bullet">✓</div>
+                            <p>If she's low-effort in responses, pull back immediately</p>
+                        </div>
+                        <div class="how-item">
+                            <div class="bullet">✓</div>
+                            <p>End conversations first while they're still going well</p>
+                        </div>
+                        <div class="how-item">
+                            <div class="bullet">✓</div>
+                            <p>Be unpredictable—sometimes respond quickly, sometimes take hours</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="why-box">
+                    <h3>WHY THIS WORKS</h3>
+                    <p>People chase what they can't easily have. When you're always available and always pursuing, there's no chase—just easy access. The moment you become slightly less available than she expects, her brain registers scarcity and triggers pursuit behavior.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tactic">
+            <div class="tactic-bg">02</div>
+            <div class="tactic-content">
+                <div class="tactic-header">
+                    <div class="tactic-num"><span>02</span></div>
+                    <span class="tactic-tag">TACTIC TWO</span>
+                </div>
+                <h2>SHOW HER YOU HAVE OTHER OPTIONS</h2>
+                <p>Women chase men who are in demand. If she thinks you're sitting at home waiting for her call, she has zero incentive to pursue you. <strong>But when she realizes other women want you, scarcity instinct kicks in and she starts competing.</strong></p>
+                <p>You don't announce this explicitly. Subtle signals work better. Being unavailable sometimes. Mentioning vague plans without explaining who they're with. Having an active social life she can see on social media. <em>The hint that you have options makes her realize you're not desperate for her specifically—and that triggers chase behavior.</em></p>
+                <p>Abundance isn't about lying. It's about actually building a life where women are interested—and letting that reality show.</p>
+                <div class="how-box">
+                    <h3>HOW TO APPLY THIS</h3>
+                    <div class="how-content">
+                        <div class="how-item">
+                            <div class="bullet">✓</div>
+                            <p>Build a genuine social life with women in your orbit</p>
+                        </div>
+                        <div class="how-item">
+                            <div class="bullet">✓</div>
+                            <p>When asked about plans, be vague: "Meeting up with some people"</p>
+                        </div>
+                        <div class="how-item">
+                            <div class="bullet">✓</div>
+                            <p>Post social photos occasionally—show you have an active life</p>
+                        </div>
+                        <div class="how-item">
+                            <div class="bullet">✓</div>
+                            <p>Don't hide that you're talking to other people—just don't rub it in</p>
+                        </div>
+                        <div class="how-item">
+                            <div class="bullet">✓</div>
+                            <p>Casually mention female friends or coworkers in conversation</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="why-box">
+                    <h3>WHY THIS WORKS</h3>
+                    <p>Pre-selection is real. When women see other women want you, your value increases instantly. It's social proof. And more importantly, it triggers loss aversion—she realizes if she doesn't pursue, someone else will.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tactic">
+            <div class="tactic-bg">03</div>
+            <div class="tactic-content">
+                <div class="tactic-header">
+                    <div class="tactic-num"><span>03</span></div>
+                    <span class="tactic-tag">TACTIC THREE</span>
+                </div>
+                <h2>PULL BACK WHEN SHE PULLS BACK</h2>
+                <p>Most men panic when she goes quiet or pulls away. They double down—more texts, more effort, more pursuit. <strong>But chasing someone who's pulling back makes you look desperate and pushes her further away.</strong></p>
+                <p>Men who get chased do the opposite. When she goes cold, they go colder. When she pulls back, they disappear completely. <em>This communicates abundance: "If you're not interested, that's fine—I have other options." That confidence flips her psychology from indifference to pursuit.</em></p>
+                <p>The moment you stop chasing is the moment she starts wondering why—and that wondering turns into chasing.</p>
+                <div class="how-box">
+                    <h3>HOW TO APPLY THIS</h3>
+                    <div class="how-content">
+                        <div class="how-item">
+                            <div class="bullet">✓</div>
+                            <p>If she stops texting first, you stop texting entirely for 3-5 days</p>
+                        </div>
+                        <div class="how-item">
+                            <div class="bullet">✓</div>
+                            <p>If she cancels plans, don't reschedule—just say "No worries"</p>
+                        </div>
+                        <div class="how-item">
+                            <div class="bullet">✓</div>
+                            <p>If her energy drops, your energy drops even more</p>
+                        </div>
+                        <div class="how-item">
+                            <div class="bullet">✓</div>
+                            <p>Never send double texts or follow-up "checking in" messages</p>
+                        </div>
+                        <div class="how-item">
+                            <div class="bullet">✓</div>
+                            <p>Be genuinely fine with her walking away—that security is magnetic</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="why-box">
+                    <h3>WHY THIS WORKS</h3>
+                    <p>Pulling back when she pulls back shows you're not needy. It demonstrates you have options and self-respect. Women are attracted to men who don't need them—because that confidence signals high value. Chase behavior signals low value. Withdrawal signals abundance.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="bottom-block">
+            <p>Three tactics to make her chase you. Give less attention than she gives you—match or slightly underpursue. Show her you have other options—abundance triggers pursuit. Pull back when she pulls back—confidence is magnetic. Stop being the one who always pursues. Position yourself as the prize she's afraid to lose. The dynamic flips the moment you stop chasing and start being worth chasing.</p>
+        </div>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Become the Man She Pursues?</h2>
+                <p>Check the link in my Instagram bio for my <strong>Flirt With Her 2.0</strong> course—the complete system to flip the dynamic and make her chase you.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
